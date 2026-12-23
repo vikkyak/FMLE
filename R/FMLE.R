@@ -70,7 +70,7 @@ fmle_predict <- function(model, X_new, Z_new=NULL, return_se=TRUE){
   CZ <- tcrossprod(C, Zs); nZ <- rowSums(Zs^2); nC <- rowSums(C^2)
   dist2 <- sweep(sweep(-2*CZ, 2, nZ, "+"), 1, nC, "+")
   dist2 <- pmax(dist2, 0)
-  Dpow  <- (dist2 + eps)^(-2/(m-1))
+  Dpow  <- (dist2 + eps)^(-1/(m-1))
   Unew  <- t(Dpow / matrix(colSums(Dpow) + 1e-18, nrow=R, ncol=N, byrow=TRUE))
   # print(summary(Unew))
   A     <- Unew^m
