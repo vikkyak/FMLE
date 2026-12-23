@@ -31,7 +31,7 @@ fmle_train_from_centers <- function(
   nC    <- rowSums(centers^2)             # R
   dist2 <- sweep(sweep(-2 * CZ, 2, nZ, "+"), 1, nC, "+")
   dist2 <- pmax(dist2, 0)
-  Dpow  <- (dist2 + eps)^(-2/(m - 1))
+  Dpow  <- (dist2 + eps)^(-1/(m - 1))
   U     <- t(Dpow / matrix(colSums(Dpow) + 1e-18,
                            nrow = R, ncol = nrow(Zs), byrow = TRUE))
   w_all <- U^m
@@ -319,7 +319,7 @@ fmle_train_mt_from_centers <- function(
   nC    <- rowSums(centers^2)            # R
   dist2 <- sweep(sweep(-2 * CZ, 2, nZ, "+"), 1, nC, "+")
   dist2 <- pmax(dist2, 0)
-  Dpow <- (dist2 + eps)^(-2 / (m - 1))
+  Dpow <- (dist2 + eps)^(-1 / (m - 1))
   U    <- t(Dpow / matrix(colSums(Dpow) + 1e-18,
                           nrow = R, ncol = N, byrow = TRUE))
   w_all <- U^m
